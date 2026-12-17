@@ -9,11 +9,19 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 TEXT = {".gitignore", "README.md", "requirements.txt", "pyproject.toml"}
 DIRS = {"nsd", "inference", "training", "evaluation", "benchmarks", "examples", "tests", "scripts"}
-IMAGES = {"assets/architecture.png", "assets/results.png"}
+IMAGES = {"assets/architecture.png", "assets/results.png", "assets/capacity.png"}
 
 
 def validate(name, content):
     path = Path(name)
+    if name == "NativeSparseDeltaNet.pdf":
+        if (
+            len(content) > 2_000_000
+            or not content.startswith(b"%PDF-")
+            or not content.rstrip().endswith(b"%%EOF")
+        ):
+            return "unexpected paper PDF"
+        return
     if name in IMAGES:
         if not content.startswith(b"\x89PNG\r\n\x1a\n") or len(content) > 2_000_000:
             return "unexpected image"

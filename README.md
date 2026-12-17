@@ -92,6 +92,16 @@ The needle tool repeats the background in bounded chunks, inserts one fact at th
 
 ![Results reported in the paper](assets/results.png)
 
+### Scaling pretrained memory
+
+Figure 4 shows how the size of the pretrained table `M0` affects validation perplexity on FineWeb-Edu. Lower is better.
+
+![Validation perplexity by pretrained table size for the 0.13B and 0.4B models, and relative change at four training budgets for the 0.4B model](assets/capacity.png)
+
+**Left.** At the full training budget, perplexity decreases as `M0` grows for both models. The default table sizes (1×) are 384 MiB for 0.13B and 768 MiB for 0.4B.
+
+**Right.** Each curve compares the 0.4B model with its `M0 = 0` baseline at the same training budget. After 8.77B training tokens, a 1.5 GiB table lowers perplexity from 14.11 to 13.83 (2.0%).
+
 ## Backends and benchmarks
 
 The default `torch` backend runs the recurrence directly. Use it to inspect the algorithm or check small inputs. For fused execution on CUDA, install the optional dependencies in an environment with BF16 support.
@@ -134,4 +144,4 @@ TRITON_INTERPRET=1 python -m pytest -q tests/test_offload.py -k cpu
 python -m pytest -q tests/test_cuda.py tests/test_offload.py -k cuda
 ```
 
-The source check accepts the project files, configs and two figures. It rejects other files, including local checkpoints and data. Run it on a clean source tree. In a standalone Git checkout, use `python scripts/check_release.py --index` to check the contents of the Git index before committing.
+The source check accepts the project files, configs, paper and three figures. It rejects other files, including local checkpoints and data. Run it on a clean source tree. In a standalone Git checkout, use `python scripts/check_release.py --index` to check the contents of the Git index before committing.
