@@ -9,7 +9,7 @@
   <a href="#training">Training</a> &ensp;
   <a href="#evaluation">Evaluation</a> &ensp;
   <a href="#backends-and-benchmarks">Benchmarks</a> &ensp;
-  <a href="#tests-and-source-checks">Tests</a>
+  <a href="#tests">Tests</a>
 </p>
 
 **Native Sparse DeltaNet (NSD)** combines local Kimi Delta Attention with paged memory. Each token reads a fixed number of **4 KiB pages** as memory capacity grows.
@@ -182,7 +182,7 @@ python -m pip install -e ".[cuda]"
 - For `evaluation.needle`, pass `--device cuda --stream-wy`.
 - Single-token decoding uses the recurrent update. Host placement moves only the session table. The learned parameters remain on the GPU.
 
-Use a paper preset for fused execution. The tiny preset has smaller head and page dimensions. The [KDA adapter](nsd/ops/fla_kda.py) uses internal Flash Linear Attention APIs, including `fla.ops.kda.chunk_fwd` and `chunk_bwd`. Run the [CUDA tests](#tests-and-source-checks) to check compatibility with your installed FLA build.
+Use a paper preset for fused execution. The tiny preset has smaller head and page dimensions. The [KDA adapter](nsd/ops/fla_kda.py) uses internal Flash Linear Attention APIs, including `fla.ops.kda.chunk_fwd` and `chunk_bwd`. Run the [CUDA tests](#tests) to check compatibility with your installed FLA build.
 
 </details>
 
@@ -197,25 +197,25 @@ python -m benchmarks.benchmark --mode wy --config configs/nsd_130m.json \
 
 The [benchmark](benchmarks/benchmark.py) reports median latency and throughput on synthetic inputs. Prefill measures a stateless forward pass with last-token logits. Decode measures single-token steps after a prompt. WY measures the forward and backward passes of the dynamic memory operator.
 
-## Tests and source checks
+## Tests
 
 ```bash
 python -m pytest -q
-python scripts/check_release.py
 ```
 
 The suite covers routing, joint page updates, gradients, causality, session isolation, checkpoints and the training and evaluation workflow. Tests skip when their required hardware or packages are unavailable.
 
 <details>
-<summary><strong>Triton, CUDA and release checks</strong></summary>
+<summary><strong>Triton and CUDA tests</strong></summary>
 
-With Triton installed, run the page kernels through its CPU interpreter. Run the second command on a compatible GPU.
+Run the page kernels with the Triton CPU interpreter or test them on a compatible GPU.
 
 ```bash
+# CPU · Triton interpreter
 TRITON_INTERPRET=1 python -m pytest -q tests/test_offload.py -k cpu
+
+# GPU · CUDA
 python -m pytest -q tests/test_cuda.py tests/test_offload.py -k cuda
 ```
-
-Run the source check on a clean tree. It allows the project files, configs, paper and three figures, and rejects local checkpoints and data. To check the staged contents of a standalone Git checkout before committing, run `python scripts/check_release.py --index`.
 
 </details>
