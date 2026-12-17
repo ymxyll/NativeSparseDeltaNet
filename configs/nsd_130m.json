@@ -1,0 +1,36 @@
+{
+  "model": {
+    "vocab_size": 49152,
+    "n_layers": 12,
+    "d_model": 768,
+    "n_heads": 6,
+    "head_dim": 128,
+    "inter_dim": 2048,
+    "num_mem_groups": 4,
+    "k1": 64,
+    "k2": 128,
+    "r_dim": 16,
+    "W_mat": 4,
+    "R_mat": 4,
+    "tag_dim": 64,
+    "keep_ratio": 0.2,
+    "tie_word_embeddings": true,
+    "norm_eps": 1e-05,
+    "surp_tau_lr": 0.1,
+    "surp_gate_temp": 0.25,
+    "nsd_every": 4
+  },
+  "training": {
+    "steps": 5300,
+    "microbatch": 16,
+    "global_batch": 256,
+    "lr": 0.0008,
+    "min_lr_ratio": 0.1,
+    "warmup_steps": 150,
+    "m0_lr_mult": 1.5,
+    "seq_len": 4096,
+    "seed": 42,
+    "weight_decay": 0.1,
+    "max_norm": 1.0
+  }
+}

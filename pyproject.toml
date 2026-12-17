@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "native-sparse-deltanet"
+version = "0.1.0"
+description = "Native Sparse DeltaNet reference model and block-sparse WY kernels"
+requires-python = ">=3.10"
+readme = "README.md"
+dependencies = ["torch>=2.5", "numpy>=1.24"]
+
+[project.optional-dependencies]
+test = ["pytest>=8"]
+cuda = ["triton>=3.2", "flash-linear-attention"]
+
+[tool.setuptools.packages.find]
+include = ["nsd*", "training*", "inference*", "evaluation*", "benchmarks*", "examples*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-ra"

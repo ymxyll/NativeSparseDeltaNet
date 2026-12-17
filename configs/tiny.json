@@ -1,0 +1,4 @@
+{
+  "model": {"d_model": 32, "vocab_size": 128, "n_layers": 4, "head_dim": 8, "n_heads": 4, "inter_dim": 64},
+  "training": {"steps": 3, "microbatch": 2, "global_batch": 2, "seq_len": 16, "lr": 0.001, "warmup_steps": 1, "seed": 42}
+}
